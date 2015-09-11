@@ -45,7 +45,7 @@ Finally, you will have to implement an open/close trigger for your menu by using
 You can also use the MenuPool helper class. You'll have to initialise it and add your menu to it. Then you can call **myMenuPool.ProcessMenus()** and it will do all the work for you.
 
 ```csharp
-publlic static MenuPool myMenuPool = new MenuPool();
+public static MenuPool myMenuPool = new MenuPool();
 
 public static void Process(object sender, GraphicsEventArgs e) // Our frame render method called by Game.FrameRender += Process;
 {
