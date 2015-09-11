@@ -3,6 +3,9 @@
 ### What is RAGENativeUI?
 RAGENativeUI is the NativeUI port to RAGEPluginHook. It helps you quickly and easily build Rockstar-like menus.
 
+### Where do I begin?
+Look at the **[Getting Started](https://github.com/alexguirre/RAGENativeUI/wiki/Getting-Started)** page.
+
 ### Features
 * Support for simple buttons, checkboxes and lists.
 * Support for custom banners from game sprites.
