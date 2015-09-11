@@ -47,7 +47,7 @@ You can also use the MenuPool helper class. You'll have to initialise it and add
 ```csharp
 publlic static MenuPool myMenuPool = new MenuPool();
 
-public static void Process(object sender, GraphicsEventArgs e) // Our frame render method called by Game.FrameRender += Process
+public static void Process(object sender, GraphicsEventArgs e) // Our frame render method called by Game.FrameRender += Process;
 {
     if (Game.IsKeyDown(Keys.F5)) // Our menu on/off switch
         myMenu.Visible = !myMenu.Visible;
