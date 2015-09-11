@@ -6,7 +6,7 @@
 ### How to install RAGENativeUI
  1. Install RAGEPluginHook
  2. Download RAGENativeUI.dll and place it in your GTA V root directory
- 3. For developers, add it to your references in your Visual Studio project and I recommend to also download RAGENativeUI.xml and place it where you have your RAGENativeUI.dll reference.
+ 3. For developers, add it to your references in your Visual Studio project and is recommended to also download RAGENativeUI.xml and place it where you have your RAGENativeUI.dll reference.
 
 ### Creating a basic menu
 You can create a menu using the **UIMenu** class. This class provides 6 events: OnIndexChange, OnListChange, OnCheckboxChange, OnItemSelect, OnMenuClose and OnMenuChange.
