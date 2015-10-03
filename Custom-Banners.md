@@ -16,6 +16,18 @@ Sprite banner = new Sprite("shopui_title_barber", "shopui_title_barber", new Poi
 myMenu.SetBannerType(banner);
 ```
 
+### Custom Texture as Banner
+First you use UIMenu.SetBannerType(Rage.Texture texture) overload and then you add the MenuPool.DrawBanners(GraphicsEventArgs canvas) method to your Game.FrameRender event.
+```csharp
+myMenu.SetBannerType(Game.CreateTextureFromFile("banner.png"));
+
+public static void FrameRender(object sender, GraphicsEventArgs e)
+{
+    menuPool.ProcessMenus();
+    menuPool.DrawBanners(e);
+}
+```
+
 ### No Banner
 You can also remove the banner completely and only leave the subtitle. You will have to create a blank ResRectangle and offset the menu by -107 pixels high.
 ```csharp
