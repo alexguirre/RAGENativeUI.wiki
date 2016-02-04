@@ -20,9 +20,9 @@ UIMenu myMenu = new UIMenu("Banner Title", "~b~SUBTITLE");
 Now you can start adding elements to your menu using the **AddItem(NativeMenuItem item)** method.
 
 ```csharp
-myMenu.AddItem(new NativeMenuItem("Simple Button"));
-myMenu.AddItem(new MenuCheckboxItem("Simple Checkbox", false));
-myMenu.AddItem(new MenuListItem("Simple List", new List<dynamic> {"Item 1", "Item 2", "Item 3"}, 0));
+myMenu.AddItem(new UIMenuItem("Simple Button"));
+myMenu.AddItem(new UIMenuCheckboxItem("Simple Checkbox", false));
+myMenu.AddItem(new UIMenuListItem("Simple List", new List<dynamic> {"Item 1", "Item 2", "Item 3"}, 0));
 myMenu.AddItem(new UIMenuItem("Another Button", "Items can have descriptions too!"));
 myMenu.RefreshIndex();
 ```
