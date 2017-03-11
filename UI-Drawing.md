@@ -14,4 +14,4 @@ Using the Sprite object is very easy. To create a gradient background, you can d
 You can then alter it's **Heading**, **Color**, **Size**, **Position**, **TextureDict** and **TextureName**.
 
 ### Custom Textures
-The Sprite class has a method that enable you to draw custom textures. The main one is _DrawTexture(Texture texture, Point position, Size size, GraphicsEventArgs canvas)_. Since it requires a GraphicsEventArgs instance it can only be called on frame render.
+The Sprite class has a static method that allows you to draw custom textures, _DrawTexture(Texture texture, Point position, Size size, Graphics graphics)_. Since it requires a Graphics instance it can only be called on a frame render event.
