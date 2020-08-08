@@ -1,4 +1,10 @@
 
+## Table of Contents
+
+1. [Banners](#Banners)
+1. [Colors](#Colors)
+1. [Text Styles](#Text-Styles)
+
 ## Banners
 
 Banners can be changed with the `UIMenu.SetBannerType` and `UIMenu.RemoveBanner` methods.
@@ -43,3 +49,11 @@ menu.RemoveBanner();
 ```
 
 [[/images/menus/banners/removed.png]]
+
+## Colors
+
+TBD
+
+## Text Styles
+
+TBD

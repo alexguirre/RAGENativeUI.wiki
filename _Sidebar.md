@@ -5,6 +5,7 @@ Documentation
 
   - [Customization](Menus-Customization)
   - [Events](Menus-Events)
+  - [Items](Menus-Items)
 
 - ### [Pause Menus](Pause-Menu-Overview)
 
