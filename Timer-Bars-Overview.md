@@ -25,4 +25,4 @@ myBar.BackgroundColor = Color.Black;
 myBar.ForegroundColor = Color.White;
 ````
 
-[Example](https://github.com/alexguirre/RAGENativeUI/blob/master/Example/TimerBarsExample.cs)
+[Example](https://github.com/alexguirre/RAGENativeUI/blob/master/Source/Examples/TimerBarsExample.cs)
