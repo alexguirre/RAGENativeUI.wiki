@@ -3,7 +3,6 @@ Documentation
 
 - ### [Menus](Menus-Overview)
 
-  - [Banners](Menus-Banners)
   - [Customization](Menus-Customization)
   - [Events](Menus-Events)
 
