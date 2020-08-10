@@ -3,8 +3,8 @@
 1. [UIMenuItem](#UIMenuItem)
 1. [UIMenuCheckboxItem](#UIMenuCheckboxItem)
 1. [UIMenuScrollerItem](#UIMenuScrollerItem)
-1. [UIMenuListScrollerItem\<T\>](#UIMenuListScrollerItem\<T\>)
-1. [UIMenuNumericScrollerItem\<T\>](#UIMenuNumericScrollerItem\<T\>)
+1. [UIMenuListScrollerItem\<T\>](#UIMenuListScrollerItemT)
+1. [UIMenuNumericScrollerItem\<T\>](#UIMenuNumericScrollerItemT)
 1. [UIMenuListItem](#UIMenuListItem)
 1. [UIMenuSwitchMenusItem](#UIMenuSwitchMenusItem)
 
@@ -114,7 +114,7 @@ scroller.Formatter = v => v.ToString("$0");
 
 ## UIMenuListItem
 
-Item with a list that can be scrolled through. Since 1.7, [UIMenuListScrollerItem\<T\>](#UIMenuListScrollerItem\<T\>) is the recommended item for this purpose.
+Item with a list that can be scrolled through. Since 1.7, [UIMenuListScrollerItem\<T\>](#UIMenuListScrollerItemT) is the recommended item for this purpose.
 
 ## UIMenuSwitchMenusItem
 
