@@ -1,63 +1,82 @@
-### Requirements
-* Grand Theft Auto V
-* [RAGEPluginHook 0.22 or above](http://ragepluginhook.net/Downloads.aspx)
-* [RAGENativeUI](https://github.com/alexguirre/RAGENativeUI/releases)
+[Example](https://github.com/alexguirre/RAGENativeUI/blob/master/Source/Examples/MenuExample.cs)
 
-### How to install RAGENativeUI
- 1. Install RAGEPluginHook
- 2. Download RAGENativeUI.dll and place it in your GTA V root directory
- 3. For developers, add it to your references in your Visual Studio project and is recommended to also download RAGENativeUI.xml and place it where you have your RAGENativeUI.dll reference.
+## Creating a basic menu
 
-### Video Tutorial
-A video tutorial by Albo1125 for creating a menu using RAGENativeUI can be found [by clicking here.](https://www.youtube.com/watch?v=JDXTtFgqa28)
-
-### Creating a basic menu
-You can create a menu using the **UIMenu** class. This class provides 6 events: OnIndexChange, OnListChange, OnCheckboxChange, OnItemSelect, OnMenuClose and OnMenuChange.
-
-UIMenu has to basic parameters: the banner title and the subtitle. It also has an overload with a third Point parameter which determines the offset, and an overload for a custom sprites.
+You can create a menu using the `UIMenu` class. This class two basic parameters: the banner title and the subtitle. It also has an overload with a third Point parameter which determines the offset, and an overload for a custom sprites.
 
 ```csharp
 UIMenu myMenu = new UIMenu("Banner Title", "~b~SUBTITLE");
 ```
 
-Now you can start adding elements to your menu using the **AddItem(NativeMenuItem item)** method.
+Now you can start adding elements to your menu using the `UIMenu.AddItem(UIMenuItem item)` or `UIMenu.AddItems(params UIMenuItem[] items)` methods.
 
 ```csharp
-myMenu.AddItem(new UIMenuItem("Simple Button"));
-myMenu.AddItem(new UIMenuCheckboxItem("Simple Checkbox", false));
-myMenu.AddItem(new UIMenuListItem("Simple List", new List<dynamic> {"Item 1", "Item 2", "Item 3"}, 0));
-myMenu.AddItem(new UIMenuItem("Another Button", "Items can have descriptions too!"));
-myMenu.RefreshIndex();
-```
+var button          = new UIMenuItem("Simple Button");
+var checkbox        = new UIMenuCheckboxItem("Simple Checkbox", false);
+var list            = new UIMenuListScrollerItem<string>("Simple List", "", new[] { "Item 1", "Item 2", "Item 3" }));
+var numericList     = new UIMenuNumericScrollerItem<int>("Simple Numeric List", "", -100, 100, 5));
+var anotherButton   = new UIMenuItem("Another Button", "Items can have descriptions too!");
 
-After you have done adding items, you will have to set the index at 0 by using the RefreshIndex() method.
+myMenu.AddItems(button,
+                checkbox,
+                list,
+                numericList,
+                anotherButton);
+```
 
 By using events, you can easily check when something has been changed.
 
 ```csharp
 myMenu.OnItemSelect += ItemSelectHandler;
 
-public static void ItemSelectHandler(UIMenu sender, UIMenuItem selectedItem, int index)
+// ...
+
+private static void ItemSelectHandler(UIMenu sender, UIMenuItem selectedItem, int index)
 {
     Game.DisplaySubtitle("You have selected: ~b~" + selectedItem.Text, 1000);
 }
 ```
 
-Finally, you will have to implement an open/close trigger for your menu by using the Visible property, and some other final touches like the Draw method, and ProcessKey method in your Game.FrameRender event handler.
+Then, you will have to implement an open/close trigger for your menu by using the `UIMenu.Visible` property.
 
-You can also use the MenuPool helper class. You'll have to initialise it and add your menu to it. Then you can call **myMenuPool.ProcessMenus()** and it will do all the work for you.
+Finally, handle the menu updates and rendering by calling `UIMenu.ProcessControl()`, `UIMenu.ProcessMouse()` and `UIMenu.Draw()`. This can be simplified with the `MenuPool` helper class. You will have to create an instance and add your menus to it. Then you can call `MenuPool.ProcessMenus()` each tick and it will do all the work for you.
 
 ```csharp
-public static MenuPool myMenuPool = new MenuPool();
+static MenuPool myMenuPool = new MenuPool();
 
-public static void Process(object sender, GraphicsEventArgs e) // Our frame render method called by Game.FrameRender += Process;
+// ...
+
+myMenuPool.Add(myMenu);
+
+// start the fiber which will handle drawing and processing the menus
+GameFiber.StartNew(ProcessMenus);
+
+// ...
+
+private static void ProcessMenus()
 {
-    if (Game.IsKeyDown(Keys.F5)) // Our menu on/off switch
-        myMenu.Visible = !myMenu.Visible;
+    // draw the menu banners (only needed if UIMenu.SetBannerType(Rage.Texture) is used)
+    // Game.RawFrameRender += (s, e) => pool.DrawBanners(e.Graphics);
 
-    myMenuPool .ProcessMenus();
+    while (true)
+    {
+        GameFiber.Yield();
+
+        myMenuPool.ProcessMenus();
+
+        if (Game.IsKeyDown(Keys.F5)) // the open/close trigger
+        {
+            if (myMenu.Visible)
+            {
+                // close the menu
+                myMenu.Visible = false;
+            }
+            else if (!UIMenu.IsAnyMenuVisible && !TabView.IsAnyPauseMenuVisible) // check that no menus are visible
+            {
+                // open the menu
+                myMenu.Visible = true;
+            }
+        }
+    }
 }
 ```
-
-### Example
-You can view the example [here](https://github.com/alexguirre/RAGENativeUI/blob/master/Source/Examples/MenuExample.cs)
