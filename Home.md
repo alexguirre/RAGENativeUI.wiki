@@ -2,7 +2,7 @@
 
 ### What is RAGENativeUI?
 
-RAGENativeUI a library for [RAGEPluginHook](https://ragepluginhook.net/) that helps you to quickly and easily build Rockstar-like menus and UIs.
+RAGENativeUI is a library for [RAGEPluginHook](https://ragepluginhook.net/) that helps you to quickly and easily build Rockstar-like menus and UIs.
 
 ### Features
 
