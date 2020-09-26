@@ -1,5 +1,7 @@
 [Example](https://github.com/alexguirre/RAGENativeUI/blob/master/Source/Examples/MenuExample.cs)
 
+[Advanced Example](https://github.com/alexguirre/RAGENativeUI-TrainerSample)
+
 ## Creating a basic menu
 
 You can create a menu using the `UIMenu` class. This class two basic parameters: the banner title and the subtitle. It also has an overload with a third Point parameter which determines the offset, and an overload for a custom sprites.
