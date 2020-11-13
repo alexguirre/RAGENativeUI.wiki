@@ -12,6 +12,8 @@ Documentation
 
 - ### [Timer Bars](Timer-Bars-Overview)
 
+- ### [Scaleforms](Scaleforms-Overview)
+
 - ### [Instructional Buttons](Instructional-Buttons-Overview)
 
 - ### [Big Messages](Big-Messages-Overview)

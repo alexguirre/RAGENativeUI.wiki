@@ -6,17 +6,12 @@ RAGENativeUI is a library for [RAGEPluginHook](https://ragepluginhook.net/) that
 
 ### Features
 
-* Support for simple buttons, checkboxes and lists.
-* Support for custom banners from game sprites.
-* Easy nested menus for fast and painless nested menu system.
-* Controller support.
-* Mouse controls.
-* Custom instructional buttons.
-* Support for all screen resolutions.
-* Item descriptions.
-* Rebindable keys and controls.
-* Badges to decorate your items.
-* Event-based callbacks.
+* [Menus](Menus-Overview)
+* [Pause Menus](Pause-Menu-Overview)
+* [Timer Bars](Timer-Bars-Overview)
+* [Scaleforms](Scaleforms-Overview)
+* [Instructional Buttons](Instructional-Buttons-Overview)
+* [Big Messages](Big-Messages-Overview)
 
 ### Special Thanks
 
